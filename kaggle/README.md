@@ -43,3 +43,7 @@ Titanic 和 House Prices 两条流水线都在每折的训练部分学习中位�
 ## Titanic 置换重要性
 
 在仓库根目录执行 `python kaggle/titanic/explain.py --train kaggle/titanic/train.csv --output kaggle/titanic/importance.csv`。脚本只使用训练数据，生成五折的重要性报告。解释方法见[第 12 讲](lessons/12-importance.md)。
+
+## 房价预测融合
+
+在仓库根目录执行 `python kaggle/house-prices/ensemble.py --train kaggle/house-prices/train.csv --test kaggle/house-prices/test.csv --output kaggle/house-prices/submission_ensemble.csv`。脚本依次打印 Ridge、ExtraTrees 和对数等权融合的折外误差。详见[第 17 讲](lessons/17-house-ensemble.md)。

@@ -36,6 +36,12 @@
 | [24 高斯混合模型](kaggle/learn/24-gmm.ipynb) | EM 迭代与对数似然 | [概率讲义](kaggle/lessons/11-probability.md) |
 | [25 置换重要性](kaggle/learn/25-importance.ipynb) | 单列和联合置换 | [Titanic 实战](kaggle/lessons/12-importance.md) |
 | [26 自注意力](kaggle/learn/26-attention.ipynb) | 缩放点积、因果遮罩 | [注意力讲义](kaggle/lessons/13-attention.md) |
+| [27 SVM 对偶与 KKT](kaggle/learn/27-kkt.ipynb) | 恢复对偶变量、检查互补松弛 | [对偶推导](kaggle/lessons/14-duality.md) |
+| [28 偏差与方差](kaggle/learn/28-bias-variance.ipynb) | 重复抽样与误差分解 | [模型验证](kaggle/lessons/15-validation.md) |
+| [29 多头注意力](kaggle/learn/29-multihead.ipynb) | 拆分、重组、逐头核对 | [编码器讲义](kaggle/lessons/16-encoder.md) |
+| [30 Transformer 编码层](kaggle/learn/30-encoder.ipynb) | 位置编码与因果遮罩 | [编码器讲义](kaggle/lessons/16-encoder.md) |
+| [31 嵌套交叉验证](kaggle/learn/31-nested-cv.ipynb) | 内层选参、外层评价 | [模型验证](kaggle/lessons/15-validation.md) |
+| [32 Titanic 家庭特征](kaggle/learn/32-titanic-features.ipynb) | 比较三个特征集合 | [特征解释](kaggle/lessons/12-importance.md) |
 
 在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
 
@@ -44,7 +50,7 @@ python -m pip install -r kaggle/learn/requirements.txt
 python -m jupyterlab kaggle/learn
 ```
 
-运行全部 26 份练习时，将上面第一条命令换成 `python -m pip install -r kaggle/learn/advanced.txt`。该文件包含基础依赖以及 PyTorch、XGBoost 和 LightGBM。神经网络练习支持 CPU。运行 01 到 16 及 21 到 25 时，使用原基础环境即可。
+运行全部 32 份练习时，将上面第一条命令换成 `python -m pip install -r kaggle/learn/advanced.txt`。该文件包含基础依赖以及 PyTorch、XGBoost 和 LightGBM。神经网络练习支持 CPU。运行 01–16、21–25、27–28、31–32 时，使用原基础环境即可。
 
 ## 配套讲义
 
@@ -61,6 +67,10 @@ python -m jupyterlab kaggle/learn
 - [第 11 讲　已知类别与隐藏类别](kaggle/lessons/11-probability.md)　手算词概率与高斯混合分量的后验权重。
 - [第 12 讲　打乱哪一列，预测会变差？](kaggle/lessons/12-importance.md)　用五折验证解释 Titanic 基线。
 - [第 13 讲　自注意力怎样限制未来信息？](kaggle/lessons/13-attention.md)　从三个向量推导注意力权重。
+- [第 14 讲　从几何间隔推到 SVM 对偶](kaggle/lessons/14-duality.md)　用两个点手算对偶解。
+- [第 15 讲　选参后的泛化误差](kaggle/lessons/15-validation.md)　从偏差方差分解到嵌套验证。
+- [第 16 讲　多头注意力与编码器](kaggle/lessons/16-encoder.md)　检查形状与信息流。
+- [第 17 讲　房价融合为什么没赢过最好的模型？](kaggle/lessons/17-house-ensemble.md)　比较折外预测和融合误差。
 
 ## 从决策树到 Kaggle
 
@@ -70,7 +80,7 @@ python -m jupyterlab kaggle/learn
 | --- | --- | --- |
 | Titanic 模型比较 | 固定验证折后，树、KNN 和逻辑回归的表现差多少？ | [交互笔记](kaggle/titanic/compare.ipynb) |
 | Titanic 分类 | 如何把乘客信息转换成生存预测？ | [逻辑回归](kaggle/titanic/train.py) · [特征解释](kaggle/titanic/explain.py) |
-| House Prices 回归 | 为什么在对数尺度比较预测价格？ | [岭回归](kaggle/house-prices/train.py) |
+| House Prices 回归 | 为什么在对数尺度比较预测价格？ | [岭回归](kaggle/house-prices/train.py) · [融合](kaggle/house-prices/ensemble.py) |
 | Digit Recognizer | 哪两种数字最容易混淆？ | [随机森林](kaggle/digit-recognizer/train.py) · [CNN](kaggle/digit-recognizer/cnn.py) |
 | Spaceship Titanic | 模型对新同行组表现如何？ | [分组验证](kaggle/spaceship-titanic/train.py) |
 | Disaster Tweets | 怎样防止重复推文跨折？ | [TF-IDF 与逻辑回归](kaggle/disaster-tweets/train.py) |
@@ -86,4 +96,5 @@ python kaggle/tests/synthetic_smoke.py
 python kaggle/tests/next_smoke.py
 python kaggle/tests/text_sales_smoke.py
 python kaggle/tests/importance_smoke.py
+python kaggle/tests/ensemble_smoke.py
 ```
