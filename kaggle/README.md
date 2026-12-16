@@ -39,3 +39,7 @@ Titanic 和 House Prices 两条流水线都在每折的训练部分学习中位�
 ## Digit Recognizer 的卷积网络实验
 
 在仓库根目录执行 `python -m pip install -r kaggle/learn/advanced.txt`，然后运行 `python kaggle/tests/cnn_smoke.py` 检查合成数据的提交流程。用比赛数据时，进入 kaggle/digit-recognizer 目录执行 `python cnn.py --epochs 3`，得到 submission_cnn.csv。原有随机森林的 submission.csv 会保留。详见[第 8 讲](lessons/08-neural-networks.md)。
+
+## Titanic 置换重要性
+
+在仓库根目录执行 `python kaggle/titanic/explain.py --train kaggle/titanic/train.csv --output kaggle/titanic/importance.csv`。脚本只使用训练数据，生成五折的重要性报告。解释方法见[第 12 讲](lessons/12-importance.md)。
