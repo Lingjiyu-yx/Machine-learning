@@ -1,5 +1,7 @@
 # Kaggle 竞赛练习
 
+[进入竞赛实战专章](chapter/README.md) · [提交预检工具](chapter/check_submission.py) · [实验复盘模板](chapter/experiment.md)
+
 在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。六个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
 
 | 比赛与数据 | 放置 train.csv 和 test.csv 的目录 | 提交文件列名 |

@@ -4,6 +4,17 @@
 
 首次学习可从 01 开始。想手写算法，可先读[四种算法的数学推导](kaggle/lessons/07-math.md)，再完成 12 到 15 的练习。
 
+## [Kaggle 竞赛实战专章](kaggle/chapter/README.md)
+
+第一次参赛可以直接从这里开始。用 Titanic 跑一轮读题、分层验证、家庭特征对照、生成 CSV 和提交预检。没有比赛数据时可离线练习。
+
+| 学习目标 | 入口 |
+| --- | --- |
+| 完成第一份提交文件 | [Titanic 全流程 Notebook](kaggle/learn/43-kaggle-titanic.ipynb) |
+| 判断哪一个模型得分更高 | [准确率、F1、对数 RMSE 与 RMSLE](kaggle/learn/44-kaggle-metrics.ipynb) |
+| 参加其他比赛 | [六个比赛的选题和验证方案](kaggle/chapter/README.md#六道比赛的对照表) · [数据与命令](kaggle/README.md) |
+| 检查文件、记录实验 | [提交预检](kaggle/chapter/check_submission.py) · [复盘示例与模板](kaggle/chapter/experiment.md) |
+
 ## Kaggle 经典练习
 
 按 [Kaggle Learn](https://www.kaggle.com/learn) 常见主题编写的中文练习。每份笔记自带小型数据和参考代码，安装依赖后可离线运行。题目为独立编写，官方原题与课程进度请在 Kaggle 查看。
@@ -48,6 +59,12 @@
 | [36 手写解码块](kaggle/learn/36-decoder.ipynb) | 因果注意力、残差与前馈层 | [语言模型](kaggle/lessons/19-language-model.md) |
 | [37 训练微型 GPT](kaggle/learn/37-tiny-gpt.ipynb) | 下一字符预测、困惑度和采样 | [实验记录](kaggle/lessons/19-language-model.md) |
 | [38 房价融合选权](kaggle/learn/38-blend.ipynb) | 解析解、边界与独立验证 | [比赛实现](kaggle/house-prices/weighted.py) |
+| [39 Fisher 信息](kaggle/learn/39-fisher.ipynb) | 得分函数与 Cramér–Rao 下界 | [数学讲义](kaggle/lessons/21-information.md) |
+| [40 随机梯度下降](kaggle/learn/40-sgd.ipynb) | 数值梯度与学习率稳定性 | [数学讲义](kaggle/lessons/21-information.md) |
+| [41 手写 RNN](kaggle/learn/41-rnn.ipynb) | 序列递推与 PyTorch 对照 | [循环网络](kaggle/lessons/22-recurrent.md) |
+| [42 LSTM 与 GRU](kaggle/learn/42-lstm-gru.ipynb) | 门控与短序列回归 | [循环网络](kaggle/lessons/22-recurrent.md) |
+| [43 Kaggle 首次参赛](kaggle/learn/43-kaggle-titanic.ipynb) | 从训练到提交 | [竞赛实战专章](kaggle/chapter/README.md) |
+| [44 Kaggle 评分](kaggle/learn/44-kaggle-metrics.ipynb) | 四种指标与排名变化 | [实验记录](kaggle/chapter/experiment.md) |
 
 在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
 
@@ -56,7 +73,7 @@ python -m pip install -r kaggle/learn/requirements.txt
 python -m jupyterlab kaggle/learn
 ```
 
-运行全部 38 份练习时，将上面第一条命令换成 `python -m pip install -r kaggle/learn/advanced.txt`。该文件包含基础依赖以及 PyTorch、XGBoost 和 LightGBM。神经网络练习支持 CPU。运行 01–16、21–25、27–28、31–34、38 时，使用原基础环境即可。
+运行全部 44 份练习时，将上面第一条命令换成 `python -m pip install -r kaggle/learn/advanced.txt`。该文件包含基础依赖以及 PyTorch、XGBoost 和 LightGBM。神经网络练习支持 CPU。运行 01–16、21–25、27–28、31–34、38–40、43–44 时，使用原基础环境即可。
 
 ## 配套讲义
 
@@ -80,6 +97,9 @@ python -m jupyterlab kaggle/learn
 - [第 18 讲　30 次试验，18 次成功，下一次成功的概率是多少？](kaggle/lessons/18-estimation.md)　比较三种估计，手算 KL 散度。
 - [第 19 讲　从汉字到下一字符预测](kaggle/lessons/19-language-model.md)　训练小型语言模型，评估留出组合和采样结果。
 - [第 20 讲　用折外预测选择房价融合权重](kaggle/lessons/20-weighted.md)　推导解析解，再用嵌套验证评价选权效果。
+- [第 21 讲　信息量与梯度下降的步长](kaggle/lessons/21-information.md)　从估计方差到二次目标的稳定步长。
+- [第 22 讲　循环网络如何保存历史？](kaggle/lessons/22-recurrent.md)　由单步递推理解门控结构。
+- [独立专章　Kaggle 竞赛实战](kaggle/chapter/README.md)　第一次参赛、六题选题指南与章末作业。
 
 ## 从决策树到 Kaggle
 
@@ -107,4 +127,5 @@ python kaggle/tests/text_sales_smoke.py
 python kaggle/tests/importance_smoke.py
 python kaggle/tests/ensemble_smoke.py
 python kaggle/tests/weighted_smoke.py
+python kaggle/tests/submission_smoke.py
 ```
