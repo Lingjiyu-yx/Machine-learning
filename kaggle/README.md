@@ -1,13 +1,19 @@
 # Kaggle 竞赛练习
 
-在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。两个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
+在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。四个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
 
 | 比赛与数据 | 放置 train.csv 和 test.csv 的目录 | 提交文件列名 |
 | --- | --- | --- |
 | [Titanic](https://www.kaggle.com/competitions/titanic/data) | `kaggle/titanic/` | PassengerId,Survived |
 | [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | `kaggle/house-prices/` | Id,SalePrice |
+| [Digit Recognizer](https://www.kaggle.com/competitions/digit-recognizer/data) | `kaggle/digit-recognizer/` | ImageId,Label |
+| [Spaceship Titanic](https://www.kaggle.com/competitions/spaceship-titanic/data) | `kaggle/spaceship-titanic/` | PassengerId,Transported |
 
 ## 运行
+
+**Digit Recognizer 和 Spaceship Titanic**　进入上表对应的目录，执行 `python train.py`，结果写入当前目录的 submission.csv。前者使用分层留出验证并输出混淆矩阵，后者使用同行组五折验证。详见[数字识别](lessons/03-digits.md)和[乘客分组](lessons/04-spaceship.md)讲义。
+
+**Titanic 和 House Prices**
 
 在仓库根目录执行需要的命令。每条命令会打印五折分数的均值和标准差，再用完整训练集重新拟合，按测试集原顺序写入预测。
 
@@ -24,4 +30,4 @@ python kaggle/house-prices/train.py --train kaggle/house-prices/train.csv --test
 
 **House Prices** 用岭回归预测房价的自然对数，再取指数还原价格。每折先计算预测与真实对数价格之差的平方均值，再开平方，越低越好。例如 10 万估成 11 万和 20 万估成 22 万的对数误差相同，都是 ln(1.1)。脚本报告五折误差的平均值。
 
-两条流水线都在每折的训练部分学习中位数、众数、缩放参数和类别列表。随机种子固定为 42。若要比较新特征，保持划分不变，每次只改一个因素。线下结果与排行榜分数可能不同。
+Titanic 和 House Prices 两条流水线都在每折的训练部分学习中位数、众数、缩放参数和类别列表。随机种子固定为 42。若要比较新特征，保持划分不变，每次只改一个因素。线下结果与排行榜分数可能不同。

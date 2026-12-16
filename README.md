@@ -3,7 +3,7 @@
 
 按 [Kaggle Learn](https://www.kaggle.com/learn) 常见主题编写的中文练习。每份笔记自带小型数据和参考代码，安装依赖后可离线运行。题目为独立编写，官方原题与课程进度请在 Kaggle 查看。
 
-| 练习笔记 | 练习内容 | 对应课程 |
+| 练习笔记 | 练习内容 | 延伸阅读 |
 | --- | --- | --- |
 | [01 Python](kaggle/learn/01-python.ipynb) | 函数、条件与列表 | [Python](https://www.kaggle.com/learn/python) |
 | [02 表格分析](kaggle/learn/02-pandas.ipynb) | 筛选、分组与汇总 | [Pandas](https://www.kaggle.com/learn/pandas) |
@@ -14,6 +14,8 @@
 | [07 数据清洗](kaggle/learn/07-data-cleaning.ipynb) | 订单去重、异常日期、金额解析 | [Data Cleaning](https://www.kaggle.com/learn/data-cleaning) |
 | [08 SQL](kaggle/learn/08-sql.ipynb) | 用 SQLite 练习连接、聚合与窗口函数 | [Intro](https://www.kaggle.com/learn/intro-to-sql) · [Advanced](https://www.kaggle.com/learn/advanced-sql) |
 | [09 时间序列](kaggle/learn/09-time-series.ipynb) | 按时间切分，用滞后特征预测销量 | [Time Series](https://www.kaggle.com/learn/time-series) |
+| [10 文本分类](kaggle/learn/10-nlp.ipynb) | TF-IDF、短文本分类 | [文本特征](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) |
+| [11 图像分类](kaggle/learn/11-images.ipynb) | 手写数字和误判分析 | [竞赛讲义](kaggle/lessons/03-digits.md) |
 
 在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
 
@@ -26,6 +28,8 @@ python -m jupyterlab kaggle/learn
 
 - [第 1 讲　Titanic 乘客生存预测](kaggle/lessons/01-titanic.md)　从四条乘客记录出发，手算准确率，检查数据泄漏，比较树深并验证提交格式。
 - [第 2 讲　House Prices 房价预测](kaggle/lessons/02-house-prices.md)　比较两套房的估价误差，理解对数评分，动手调整岭回归参数。
+- [第 3 讲　手写数字识别](kaggle/lessons/03-digits.md)　还原图像，用混淆矩阵定位最常见的误判。
+- [第 4 讲　太空船乘客预测](kaggle/lessons/04-spaceship.md)　区分按行验证与按同行组验证。
 
 ## 从决策树到 Kaggle
 
@@ -36,6 +40,8 @@ python -m jupyterlab kaggle/learn
 | Titanic 模型比较 | 固定验证折后，树、KNN 和逻辑回归的表现差多少？ | [交互笔记](kaggle/titanic/compare.ipynb) |
 | Titanic 分类 | 如何把乘客信息转换成生存预测？ | [逻辑回归](kaggle/titanic/train.py) |
 | House Prices 回归 | 为什么在对数尺度比较预测价格？ | [岭回归](kaggle/house-prices/train.py) |
+| Digit Recognizer | 哪两种数字最容易混淆？ | [随机森林](kaggle/digit-recognizer/train.py) |
+| Spaceship Titanic | 模型对新同行组表现如何？ | [分组验证](kaggle/spaceship-titanic/train.py) |
 
 [数据下载、运行命令与提交格式](kaggle/README.md)
 
@@ -44,4 +50,5 @@ python -m jupyterlab kaggle/learn
 ```bash
 python -m pip install -r kaggle/requirements.txt
 python kaggle/tests/synthetic_smoke.py
+python kaggle/tests/next_smoke.py
 ```
