@@ -35,3 +35,7 @@ python kaggle/house-prices/train.py --train kaggle/house-prices/train.csv --test
 **House Prices** 用岭回归预测房价的自然对数，再取指数还原价格。每折先计算预测与真实对数价格之差的平方均值，再开平方，越低越好。例如 10 万估成 11 万和 20 万估成 22 万的对数误差相同，都是 ln(1.1)。脚本报告五折误差的平均值。
 
 Titanic 和 House Prices 两条流水线都在每折的训练部分学习中位数、众数、缩放参数和类别列表。随机种子固定为 42。若要比较新特征，保持划分不变，每次只改一个因素。线下结果与排行榜分数可能不同。
+
+## Digit Recognizer 的卷积网络实验
+
+在仓库根目录执行 `python -m pip install -r kaggle/learn/advanced.txt`，然后运行 `python kaggle/tests/cnn_smoke.py` 检查合成数据的提交流程。用比赛数据时，进入 kaggle/digit-recognizer 目录执行 `python cnn.py --epochs 3`，得到 submission_cnn.csv。原有随机森林的 submission.csv 会保留。详见[第 8 讲](lessons/08-neural-networks.md)。

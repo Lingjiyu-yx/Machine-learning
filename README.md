@@ -25,6 +25,11 @@
 | [13 手写逻辑回归](kaggle/learn/13-logistic.ipynb) | 交叉熵与二元分类 | [灾害推文](kaggle/lessons/05-tweets.md) |
 | [14 手写 KNN](kaggle/learn/14-knn.ipynb) | 欧氏距离与近邻投票 | [分类对照实验](kaggle/titanic/compare.ipynb) |
 | [15 手写 K-Means](kaggle/learn/15-kmeans.ipynb) | 聚类分配、更新与收敛 | [数学讲义](kaggle/lessons/07-math.md) |
+| [16 反向传播](kaggle/learn/16-backprop.ipynb) | 两层网络、链式法则、梯度检查 | [神经网络讲义](kaggle/lessons/08-neural-networks.md) |
+| [17 PyTorch](kaggle/learn/17-pytorch.ipynb) | 用 CPU 训练多层感知机 | [手写数字](kaggle/lessons/03-digits.md) |
+| [18 CNN](kaggle/learn/18-cnn.ipynb) | 卷积、池化与误判分析 | [比赛实现](kaggle/digit-recognizer/cnn.py) |
+| [19 Boosting](kaggle/learn/19-boosting.ipynb) | 比较四种提升树 | [集成学习讲义](kaggle/lessons/09-ensemble.md) |
+| [20 Stacking](kaggle/learn/20-stacking.ipynb) | 折外预测、逻辑回归融合 | [集成学习讲义](kaggle/lessons/09-ensemble.md) |
 
 在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
 
@@ -32,6 +37,8 @@
 python -m pip install -r kaggle/learn/requirements.txt
 python -m jupyterlab kaggle/learn
 ```
+
+运行全部 20 份练习时，将上面第一条命令换成 `python -m pip install -r kaggle/learn/advanced.txt`。该文件包含基础依赖以及 PyTorch、XGBoost 和 LightGBM。神经网络练习支持 CPU。仅运行 01 到 16 时，使用原基础环境即可。
 
 ## 配套讲义
 
@@ -42,6 +49,8 @@ python -m jupyterlab kaggle/learn
 - [第 5 讲　灾害推文分类](kaggle/lessons/05-tweets.md)　手算 F1，比较词对和分类阈值。
 - [第 6 讲　门店销量预测](kaggle/lessons/06-sales.md)　确定预测起点，比较不同长度的历史窗口。
 - [第 7 讲　四种算法的数学推导](kaggle/lessons/07-math.md)　从梯度、距离和平方误差推导 NumPy 实现。
+- [第 8 讲　从反向传播到手写数字识别](kaggle/lessons/08-neural-networks.md)　手算一次更新，再将离线 CNN 迁移到竞赛数据。
+- [第 9 讲　第二个模型应该学习什么？](kaggle/lessons/09-ensemble.md)　比较 Boosting 与 Stacking，并分析同分模型的误判。
 
 ## 从决策树到 Kaggle
 
@@ -52,7 +61,7 @@ python -m jupyterlab kaggle/learn
 | Titanic 模型比较 | 固定验证折后，树、KNN 和逻辑回归的表现差多少？ | [交互笔记](kaggle/titanic/compare.ipynb) |
 | Titanic 分类 | 如何把乘客信息转换成生存预测？ | [逻辑回归](kaggle/titanic/train.py) |
 | House Prices 回归 | 为什么在对数尺度比较预测价格？ | [岭回归](kaggle/house-prices/train.py) |
-| Digit Recognizer | 哪两种数字最容易混淆？ | [随机森林](kaggle/digit-recognizer/train.py) |
+| Digit Recognizer | 哪两种数字最容易混淆？ | [随机森林](kaggle/digit-recognizer/train.py) · [CNN](kaggle/digit-recognizer/cnn.py) |
 | Spaceship Titanic | 模型对新同行组表现如何？ | [分组验证](kaggle/spaceship-titanic/train.py) |
 | Disaster Tweets | 怎样防止重复推文跨折？ | [TF-IDF 与逻辑回归](kaggle/disaster-tweets/train.py) |
 | Store Sales | 未知未来销量时怎么做多步预测？ | [按星期预测销量](kaggle/store-sales/train.py) |
