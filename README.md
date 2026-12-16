@@ -1,5 +1,31 @@
 # Machine-learning
-Some codes and datas of ML, maybe also some Deep Learning.
+## Kaggle 经典练习
+
+按 [Kaggle Learn](https://www.kaggle.com/learn) 常见主题编写的中文练习。每份笔记自带小型数据和参考代码，安装依赖后可离线运行。题目为独立编写，官方原题与课程进度请在 Kaggle 查看。
+
+| 练习笔记 | 练习内容 | 对应课程 |
+| --- | --- | --- |
+| [01 Python](kaggle/learn/01-python.ipynb) | 函数、条件与列表 | [Python](https://www.kaggle.com/learn/python) |
+| [02 表格分析](kaggle/learn/02-pandas.ipynb) | 筛选、分组与汇总 | [Pandas](https://www.kaggle.com/learn/pandas) |
+| [03 数据可视化](kaggle/learn/03-visualization.ipynb) | 用图形分析分布和关系 | [Data Visualization](https://www.kaggle.com/learn/data-visualization) |
+| [04 机器学习入门](kaggle/learn/04-intro-ml.ipynb) | 预测房价，比较树模型的误差 | [Intro to ML](https://www.kaggle.com/learn/intro-to-machine-learning) |
+| [05 机器学习进阶](kaggle/learn/05-intermediate-ml.ipynb) | 缺失值、类别编码和交叉验证 | [Intermediate ML](https://www.kaggle.com/learn/intermediate-machine-learning) |
+| [06 特征工程](kaggle/learn/06-features.ipynb) | 构造特征，评估信息量 | [Feature Engineering](https://www.kaggle.com/learn/feature-engineering) |
+| [07 数据清洗](kaggle/learn/07-data-cleaning.ipynb) | 订单去重、异常日期、金额解析 | [Data Cleaning](https://www.kaggle.com/learn/data-cleaning) |
+| [08 SQL](kaggle/learn/08-sql.ipynb) | 用 SQLite 练习连接、聚合与窗口函数 | [Intro](https://www.kaggle.com/learn/intro-to-sql) · [Advanced](https://www.kaggle.com/learn/advanced-sql) |
+| [09 时间序列](kaggle/learn/09-time-series.ipynb) | 按时间切分，用滞后特征预测销量 | [Time Series](https://www.kaggle.com/learn/time-series) |
+
+在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
+
+```bash
+python -m pip install -r kaggle/learn/requirements.txt
+python -m jupyterlab kaggle/learn
+```
+
+## 配套讲义
+
+- [第 1 讲　Titanic 乘客生存预测](kaggle/lessons/01-titanic.md)　从四条乘客记录出发，手算准确率，检查数据泄漏，比较树深并验证提交格式。
+- [第 2 讲　House Prices 房价预测](kaggle/lessons/02-house-prices.md)　比较两套房的估价误差，理解对数评分，动手调整岭回归参数。
 
 ## 从决策树到 Kaggle
 
