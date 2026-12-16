@@ -1,6 +1,6 @@
 # Kaggle 竞赛练习
 
-在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。四个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
+在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。六个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
 
 | 比赛与数据 | 放置 train.csv 和 test.csv 的目录 | 提交文件列名 |
 | --- | --- | --- |
@@ -8,8 +8,12 @@
 | [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | `kaggle/house-prices/` | Id,SalePrice |
 | [Digit Recognizer](https://www.kaggle.com/competitions/digit-recognizer/data) | `kaggle/digit-recognizer/` | ImageId,Label |
 | [Spaceship Titanic](https://www.kaggle.com/competitions/spaceship-titanic/data) | `kaggle/spaceship-titanic/` | PassengerId,Transported |
+| [Disaster Tweets](https://www.kaggle.com/competitions/nlp-getting-started/data) | `kaggle/disaster-tweets/` | id,target |
+| [Store Sales](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data) | `kaggle/store-sales/` | id,sales |
 
 ## 运行
+
+**Disaster Tweets 和 Store Sales**　进入各自目录执行 `python train.py`，读取 train.csv 和 test.csv，生成 submission.csv。前者按重复文本分组并计算折外 F1，后者按时间留出并计算 RMSLE。详见[推文分类](lessons/05-tweets.md)与[销量预测](lessons/06-sales.md)。
 
 **Digit Recognizer 和 Spaceship Titanic**　进入上表对应的目录，执行 `python train.py`，结果写入当前目录的 submission.csv。前者使用分层留出验证并输出混淆矩阵，后者使用同行组五折验证。详见[数字识别](lessons/03-digits.md)和[乘客分组](lessons/04-spaceship.md)讲义。
 

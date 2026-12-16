@@ -1,4 +1,9 @@
 # Machine-learning
+
+[专题练习](kaggle/learn/) · [中文讲义](kaggle/lessons/) · [六个竞赛项目与数据入口](kaggle/README.md)
+
+首次学习可从 01 开始。想手写算法，可先读[四种算法的数学推导](kaggle/lessons/07-math.md)，再完成 12 到 15 的练习。
+
 ## Kaggle 经典练习
 
 按 [Kaggle Learn](https://www.kaggle.com/learn) 常见主题编写的中文练习。每份笔记自带小型数据和参考代码，安装依赖后可离线运行。题目为独立编写，官方原题与课程进度请在 Kaggle 查看。
@@ -16,6 +21,10 @@
 | [09 时间序列](kaggle/learn/09-time-series.ipynb) | 按时间切分，用滞后特征预测销量 | [Time Series](https://www.kaggle.com/learn/time-series) |
 | [10 文本分类](kaggle/learn/10-nlp.ipynb) | TF-IDF、短文本分类 | [文本特征](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) |
 | [11 图像分类](kaggle/learn/11-images.ipynb) | 手写数字和误判分析 | [竞赛讲义](kaggle/lessons/03-digits.md) |
+| [12 手写线性回归](kaggle/learn/12-linear.ipynb) | 均方误差、梯度下降与数值检查 | [数学讲义](kaggle/lessons/07-math.md) |
+| [13 手写逻辑回归](kaggle/learn/13-logistic.ipynb) | 交叉熵与二元分类 | [灾害推文](kaggle/lessons/05-tweets.md) |
+| [14 手写 KNN](kaggle/learn/14-knn.ipynb) | 欧氏距离与近邻投票 | [分类对照实验](kaggle/titanic/compare.ipynb) |
+| [15 手写 K-Means](kaggle/learn/15-kmeans.ipynb) | 聚类分配、更新与收敛 | [数学讲义](kaggle/lessons/07-math.md) |
 
 在仓库根目录启动 JupyterLab，打开任意笔记，按顺序执行。读完题目后先自己写一遍，再对照参考解答。
 
@@ -30,6 +39,9 @@ python -m jupyterlab kaggle/learn
 - [第 2 讲　House Prices 房价预测](kaggle/lessons/02-house-prices.md)　比较两套房的估价误差，理解对数评分，动手调整岭回归参数。
 - [第 3 讲　手写数字识别](kaggle/lessons/03-digits.md)　还原图像，用混淆矩阵定位最常见的误判。
 - [第 4 讲　太空船乘客预测](kaggle/lessons/04-spaceship.md)　区分按行验证与按同行组验证。
+- [第 5 讲　灾害推文分类](kaggle/lessons/05-tweets.md)　手算 F1，比较词对和分类阈值。
+- [第 6 讲　门店销量预测](kaggle/lessons/06-sales.md)　确定预测起点，比较不同长度的历史窗口。
+- [第 7 讲　四种算法的数学推导](kaggle/lessons/07-math.md)　从梯度、距离和平方误差推导 NumPy 实现。
 
 ## 从决策树到 Kaggle
 
@@ -42,6 +54,8 @@ python -m jupyterlab kaggle/learn
 | House Prices 回归 | 为什么在对数尺度比较预测价格？ | [岭回归](kaggle/house-prices/train.py) |
 | Digit Recognizer | 哪两种数字最容易混淆？ | [随机森林](kaggle/digit-recognizer/train.py) |
 | Spaceship Titanic | 模型对新同行组表现如何？ | [分组验证](kaggle/spaceship-titanic/train.py) |
+| Disaster Tweets | 怎样防止重复推文跨折？ | [TF-IDF 与逻辑回归](kaggle/disaster-tweets/train.py) |
+| Store Sales | 未知未来销量时怎么做多步预测？ | [按星期预测销量](kaggle/store-sales/train.py) |
 
 [数据下载、运行命令与提交格式](kaggle/README.md)
 
@@ -51,4 +65,5 @@ python -m jupyterlab kaggle/learn
 python -m pip install -r kaggle/requirements.txt
 python kaggle/tests/synthetic_smoke.py
 python kaggle/tests/next_smoke.py
+python kaggle/tests/text_sales_smoke.py
 ```
