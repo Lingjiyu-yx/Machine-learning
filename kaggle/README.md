@@ -47,3 +47,7 @@ Titanic 和 House Prices 两条流水线都在每折的训练部分学习中位�
 ## 房价预测融合
 
 在仓库根目录执行 `python kaggle/house-prices/ensemble.py --train kaggle/house-prices/train.csv --test kaggle/house-prices/test.csv --output kaggle/house-prices/submission_ensemble.csv`。脚本依次打印 Ridge、ExtraTrees 和对数等权融合的折外误差。详见[第 17 讲](lessons/17-house-ensemble.md)。
+
+## 房价融合自动选权
+
+在 kaggle/house-prices 目录执行 `python weighted.py`。外层五折评价，内层三折选择权重。输出 submission_weighted.csv，不覆盖原有等权结果。详见[第 20 讲](lessons/20-weighted.md)。
