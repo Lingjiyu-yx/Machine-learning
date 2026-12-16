@@ -1,0 +1,27 @@
+# Kaggle 竞赛练习
+
+在仓库根目录执行 `python -m pip install -r kaggle/requirements.txt`。两个比赛的数据文件同名，请分别解压。按 Kaggle 页面提示登录并接受对应比赛规则。
+
+| 比赛与数据 | 放置 train.csv 和 test.csv 的目录 | 提交文件列名 |
+| --- | --- | --- |
+| [Titanic](https://www.kaggle.com/competitions/titanic/data) | `kaggle/titanic/` | PassengerId,Survived |
+| [House Prices](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) | `kaggle/house-prices/` | Id,SalePrice |
+
+## 运行
+
+在仓库根目录执行需要的命令。每条命令会打印五折分数的均值和标准差，再用完整训练集重新拟合，按测试集原顺序写入预测。
+
+```bash
+python kaggle/titanic/train.py --train kaggle/titanic/train.csv --test kaggle/titanic/test.csv --output kaggle/titanic/submission.csv
+python kaggle/house-prices/train.py --train kaggle/house-prices/train.csv --test kaggle/house-prices/test.csv --output kaggle/house-prices/submission.csv
+```
+
+上传前检查行数与 test.csv 一致、ID 顺序相同、预测无空值。将相应目录的 submission.csv 上传至对应比赛。重复运行会更新该文件。
+
+## 如何解读分数
+
+**Titanic** 使用分层五折，尽量保持每折的生存比例。逻辑回归预测 0 或 1。若 100 人中预测对 81 人，准确率就是 0.81，越高越好。想比较模型，可在装有 Jupyter 的环境下打开 [compare.ipynb](titanic/compare.ipynb)，将工作目录设为该笔记所在目录。没有训练文件时会自动演示合成数据。
+
+**House Prices** 用岭回归预测房价的自然对数，再取指数还原价格。每折先计算预测与真实对数价格之差的平方均值，再开平方，越低越好。例如 10 万估成 11 万和 20 万估成 22 万的对数误差相同，都是 ln(1.1)。脚本报告五折误差的平均值。
+
+两条流水线都在每折的训练部分学习中位数、众数、缩放参数和类别列表。随机种子固定为 42。若要比较新特征，保持划分不变，每次只改一个因素。线下结果与排行榜分数可能不同。
